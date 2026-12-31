@@ -1,3 +1,4 @@
 /bench_kad_ip_diversity
 nimble.paths
 nimbledeps/
+nimble.develop
