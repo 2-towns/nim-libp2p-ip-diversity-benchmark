@@ -21,4 +21,10 @@ The second case is close to a real Logos Storage node. There is one call for eac
 nimble -l -y run
 ```
 
+The times change a bit between runs. To get a median, run it 10 times:
+
+```bash
+for i in $(seq 10); do ./bench_kad_ip_diversity; done
+```
+
 It measures `master`. To measure the PR, change the libp2p version in `ip_diversity_benchmark.nimble`.
