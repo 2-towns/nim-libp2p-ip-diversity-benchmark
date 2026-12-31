@@ -6,12 +6,12 @@ When a new peer wants to enter the Kademlia routing table, `hasIpDiversity` comp
 
 ## Results
 
-Average time of one call:
+Time of one call, median of 10 runs:
 
 | Routing table | `master` | PR 3780 |
 |---|---|---|
-| 100 peers, 20 addresses each | 23.68 ms | 0.71 ms |
-| 59 peers, 64 addresses each | 50.05 ms | 1.62 ms |
+| 100 peers, 20 addresses each | 25.6 ms | 0.6 ms |
+| 59 peers, 64 addresses each | 48.6 ms | 1.3 ms |
 
 The second case is close to a real Logos Storage node. There is one call for each new peer: with 20 new peers, `master` would block the event loop for about 1 second in total, and the PR for about 30 ms.
 
