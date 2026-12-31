@@ -4,7 +4,7 @@ This benchmark measures `hasIpDiversity` before and after [nim-libp2p#3780](http
 
 `hasIpDiversity` runs each time a new peer wants to enter the Kademlia routing table. The benchmark fills a table with 100 peers and 20 addresses each, calls `hasIpDiversity` 100 times for a new peer, and shows the average time of one call.
 
-On the PR, the average includes the first call, which parses the addresses and fills the cache.
+On `master`, each call parses all the addresses. With the PR, only the first call parses them, and the next ones read the IPs from the cache.
 
 ## Results
 
